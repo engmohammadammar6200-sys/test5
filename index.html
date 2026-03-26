@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 اختبار مبهج في إلكترونيات القدرة 🌟</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fce4ec; /* خلفية زهرية فاتحة مبهجة */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px dashed #ff4081;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p.intro {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .question-card {
+            background-color: #e3f2fd; /* لون أزرق فاتح مريح */
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 8px solid #2196f3;
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options label {
+            display: inline-block;
+            margin-left: 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #ccc;
+            transition: all 0.3s;
+        }
+
+        .options label:hover {
+            background-color: #fff3e0;
+            border-color: #ff9800;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + span {
+            color: #fff;
+        }
+
+        .opt-true input[type="radio"]:checked + span {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .opt-false input[type="radio"]:checked + span {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.5em;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            transition: background 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+            margin-top: 30px;
+        }
+
+        .btn-submit:hover {
+            background-color: #e91e63;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .correct-card {
+            background-color: #c8e6c9 !important;
+            border-right-color: #4caf50 !important;
+        }
+
+        .wrong-card {
+            background-color: #ffcdd2 !important;
+            border-right-color: #f44336 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ اختبار مبهج في إلكترونيات القدرة ✨</h1>
+    <p class="intro">أجب عن الأسئلة التالية بـ (صح) أو (خطأ) ثم اضغط على زر النتيجة في الأسفل! 🚀</p>
+
+    <form id="quizForm">
+        <!-- السؤال 1 -->
+        <div class="question-card" id="q1-card">
+            <div class="question-text">1. إلكترونيات القدرة هي تطبيقات أو دارات إلكترونية تستخدم عناصر أشباه الموصلات ذات القدرة العالية للتحكم بنقل الطاقة الكهربائية [1].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q1" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q1" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="question-card" id="q2-card">
+            <div class="question-text">2. المواد العازلة هي المواد التي تحتوي على ثمانية إلكترونات تكافؤ وتسمح بمرور التيار الكهربائي من خلالها بسهولة [3].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q2" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q2" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="question-card" id="q3-card">
+            <div class="question-text">3. تؤدي إضافة ذرات خماسية التكافؤ إلى بلورة السيليكون النقية إلى زيادة عدد الإلكترونات الحرة وإنتاج مادة شبه موصلة من النوع السالب (N-type) [4].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q3" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q3" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 4 -->
+        <div class="question-card" id="q4-card">
+            <div class="question-text">4. يسمح الثنائي بمرور التيار الكهربائي في اتجاه واحد فقط عند تشغيله في حالة انحياز أمامي [5].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q4" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q4" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 5 -->
+        <div class="question-card" id="q5-card">
+            <div class="question-text">5. يبلغ جهد الحاجز لثنائي السيليكون 0.3 فولت، بينما يبلغ 0.7 فولت لثنائي الجرمانيوم [6].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q5" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q5" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 6 -->
+        <div class="question-card" id="q6-card">
+            <div class="question-text">6. في حالة الانحياز العكسي، يتصرف الثنائي وكأنه مفتاح في حالة فصل (OFF) وتكون المقاومة بين طرفيه منخفضة جداً [7].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q6" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q6" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 7 -->
+        <div class="question-card" id="q7-card">
+            <div class="question-text">7. يُستخدم ثنائي الأغراض العامة في التطبيقات ذات الترددات المنخفضة، مثل دارات تقويم التيار المتناوب [8].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q7" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q7" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 8 -->
+        <div class="question-card" id="q8-card">
+            <div class="question-text">8. يتميز ثنائي شوتكي بسرعة قطع عالية ولكنه يعاني من مساوئ تتمثل في تيار التسرب العالي مقارنة بوصلة (n-p) [9].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q8" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q8" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 9 -->
+        <div class="question-card" id="q9-card">
+            <div class="question-text">9. تقوم دارات التقويم غير المحكومة بتحويل التيار المستمر (DC) إلى تيار متناوب (AC) [2].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q9" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q9" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 10 -->
+        <div class="question-card" id="q10-card">
+            <div class="question-text">10. في مقوم نصف الموجة أحادي الطور، يقوم الثنائي بتمرير النصف الموجب لموجة الجهد فقط [10].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q10" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q10" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 11 -->
+        <div class="question-card" id="q11-card">
+            <div class="question-text">11. في دارة مقوم القنطرة أحادي الطور ذو الموجة الكاملة، يتم استخدام ثنائيين اثنين فقط لتقويم الموجة [11].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q11" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q11" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 12 -->
+        <div class="question-card" id="q12-card">
+            <div class="question-text">12. عملية التنعيم (الترشيح) تهدف إلى تقليل التموج في قيمة الجهد ليصبح أقرب ما يمكن إلى الخط المستقيم [12].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q12" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q12" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 13 -->
+        <div class="question-card" id="q13-card">
+            <div class="question-text">13. يُفضل استخدام المكثف كمرشح تيار مستمر في تطبيقات القدرة العالية لأنه يولد نبضات تيار حادة [12].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q13" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q13" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 14 -->
+        <div class="question-card" id="q14-card">
+            <div class="question-text">14. يُستخدم ثنائي واحد مع كل طور من الأطوار الثلاثة لمصدر الجهد في مقوم نصف الموجة ثلاثي الأطوار [13].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q14" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q14" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <!-- السؤال 15 -->
+        <div class="question-card" id="q15-card">
+            <div class="question-text">15. زاوية التوصيل لكل ثنائي في مقوم الموجة الكاملة ثلاثية الأطوار (مقوم القنطرة) تبلغ 120 درجة [14].</div>
+            <div class="options">
+                <label class="opt-true"><input type="radio" name="q15" value="true"> <span>✔️ صح</span></label>
+                <label class="opt-false"><input type="radio" name="q15" value="false"> <span>❌ خطأ</span></label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkAnswers()">أرني النتيجة! 🎉</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const correctAnswers = {
+        q1: 'true',
+        q2: 'false',
+        q3: 'true',
+        q4: 'true',
+        q5: 'false',
+        q6: 'false',
+        q7: 'true',
+        q8: 'true',
+        q9: 'false',
+        q10: 'true',
+        q11: 'false',
+        q12: 'true',
+        q13: 'false',
+        q14: 'true',
+        q15: 'false'
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        const totalQuestions = 15;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const questionName = 'q' + i;
+            const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+            const cardElement = document.getElementById(questionName + '-card');
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswers[questionName]) {
+                    score++;
+                    cardElement.classList.add('correct-card');
+                    cardElement.classList.remove('wrong-card');
+                } else {
+                    cardElement.classList.add('wrong-card');
+                    cardElement.classList.remove('correct-card');
+                }
+            } else {
+                cardElement.classList.add('wrong-card');
+                cardElement.classList.remove('correct-card');
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        
+        if (score === totalQuestions) {
+            resultDiv.style.backgroundColor = '#c8e6c9';
+            resultDiv.style.color = '#2e7d32';
+            resultDiv.innerHTML = `ممتاز! علامتك الكاملة: ${score} من ${totalQuestions} 🏆✨`;
+        } else if (score >= 10) {
+            resultDiv.style.backgroundColor = '#fff9c4';
+            resultDiv.style.color = '#f57f17';
+            resultDiv.innerHTML = `جيد جداً! لقد أجبت بشكل صحيح على: ${score} من ${totalQuestions} 👏😊`;
+        } else {
+            resultDiv.style.backgroundColor = '#ffcdd2';
+            resultDiv.style.color = '#c62828';
+            resultDiv.innerHTML = `حاول مرة أخرى! لقد حصلت على: ${score} من ${totalQuestions} 💡`;
+        }
+    }
+</script>
+
+</body>
+</html>
